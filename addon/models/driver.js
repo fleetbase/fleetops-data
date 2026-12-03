@@ -59,6 +59,7 @@ export default class DriverModel extends Model {
     @attr('point') location;
     @attr('number') heading;
     @attr('string') country;
+    @attr('string') currency;
     @attr('string') city;
     @attr('string', { defaultValue: 'available' }) status;
     @attr('boolean') online;
