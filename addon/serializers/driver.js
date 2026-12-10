@@ -21,6 +21,9 @@ export default class DriverSerializer extends ApplicationSerializer.extend(Embed
             user_uuid: { serialize: false },
             is_staff_linked: { serialize: false },
             login_status: { serialize: false },
+            // Worked out by the server from customers' ratings
+            rating_average: { serialize: false },
+            rating_count: { serialize: false },
         };
     }
 
