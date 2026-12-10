@@ -31,6 +31,8 @@ module('Unit | Serializer | driver', function (hooks) {
             user_uuid: { serialize: false },
             is_staff_linked: { serialize: false },
             login_status: { serialize: false },
+            rating_average: { serialize: false },
+            rating_count: { serialize: false },
         });
     });
 
@@ -40,6 +42,15 @@ module('Unit | Serializer | driver', function (hooks) {
 
         assert.false('is_staff_linked' in json);
         assert.false('login_status' in json);
+    });
+
+    test('the rating figures never travel back to the server', function (assert) {
+        // The driver resource does not send them, so they are undefined here and would be saved as null
+        const driver = this.store.createRecord('driver', { name: 'Ada Lovelace' });
+        const json = driver.serialize();
+
+        assert.false('rating_average' in json);
+        assert.false('rating_count' in json);
     });
 
     test('a server payload is normalized onto a record keyed by uuid', function (assert) {
